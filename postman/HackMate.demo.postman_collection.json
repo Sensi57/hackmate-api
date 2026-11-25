@@ -1,0 +1,1019 @@
+{
+  "info": {
+    "name": "HackMate DEMO (seed data)",
+    "description": "Демо на seed-данных. Сначала: python -m app.seed --reset. Затем Run collection по порядку. Для повторного показа снова сделать seed --reset.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0. Login (запустить первым)",
+      "item": [
+        {
+          "name": "Login: Alex (участник, команда Solar Squad)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@hackmate.dev\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"alexToken\", j.accessToken);",
+                  "pm.collectionVariables.set(\"alexId\", j.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login: Dana (свободный участник)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dana@hackmate.dev\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"danaToken\", j.accessToken);",
+                  "pm.collectionVariables.set(\"danaId\", j.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login: Erik (команда Eco Coders)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"erik@hackmate.dev\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"erikToken\", j.accessToken);",
+                  "pm.collectionVariables.set(\"erikId\", j.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login: Chen (свободный участник)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"chen@hackmate.dev\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"chenToken\", j.accessToken);",
+                  "pm.collectionVariables.set(\"chenId\", j.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login: Judge 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"judge1@hackmate.dev\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"judge1Token\", j.accessToken);",
+                  "pm.collectionVariables.set(\"judge1Id\", j.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login: Judge 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"judge2@hackmate.dev\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"judge2Token\", j.accessToken);",
+                  "pm.collectionVariables.set(\"judge2Id\", j.user.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Все команды хакатона и рейтинг ДО",
+      "item": [
+        {
+          "name": "Все команды хакатона 2 (Green Tech)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackGreen}}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackGreen}}",
+                "teams"
+              ]
+            },
+            "description": "Эндпоинт: GET /api/hackathons/{id}/teams — все команды хакатона с участниками."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const t = pm.response.json();",
+                  "pm.test(\"2 команды\", () => pm.expect(t.length).to.eql(2));",
+                  "const solar = t.find(x => x.name === \"Solar Squad\"); const eco = t.find(x => x.name === \"Eco Coders\");",
+                  "pm.test(\"Solar Squad: 2 участника\", () => pm.expect(solar.members.length).to.eql(2));",
+                  "pm.collectionVariables.set(\"solarTeamId\", solar.id);",
+                  "pm.collectionVariables.set(\"ecoTeamId\", eco.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Рейтинг хакатона 2 (ДО)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackGreen}}/leaderboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackGreen}}",
+                "leaderboard"
+              ]
+            },
+            "description": "Эндпоинт: GET /api/hackathons/{id}/leaderboard — рейтинг команд по средней оценке судей."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const lb = pm.response.json().leaderboard;",
+                  "console.log(lb.map(e => `${e.rank ?? \"-\"}. ${e.team} = ${e.averageScore ?? \"no reviews\"}`).join(\" | \"));",
+                  "pm.test(\"#1 is Solar Squad (score 9, rank 1)\", () => { pm.expect(lb[0].team).to.eql(\"Solar Squad\"); pm.expect(lb[0].averageScore).to.eql(9); pm.expect(lb[0].rank).to.eql(1); });",
+                  "pm.test(\"#2 is Eco Coders (score None, rank None)\", () => { pm.expect(lb[1].team).to.eql(\"Eco Coders\"); pm.expect(lb[1].averageScore).to.eql(null); pm.expect(lb[1].rank).to.eql(null); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Рейтинг завершённого хакатона 1 (для сравнения)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackAI}}/leaderboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackAI}}",
+                "leaderboard"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const lb = pm.response.json().leaderboard;",
+                  "console.log(lb.map(e => `${e.rank ?? \"-\"}. ${e.team} = ${e.averageScore ?? \"no reviews\"}`).join(\" | \"));",
+                  "pm.test(\"#1 is Code Warriors (score 9.33, rank 1)\", () => { pm.expect(lb[0].team).to.eql(\"Code Warriors\"); pm.expect(lb[0].averageScore).to.eql(9.33); pm.expect(lb[0].rank).to.eql(1); });",
+                  "pm.test(\"#2 is Byte Masters (score 8.33, rank 2)\", () => { pm.expect(lb[1].team).to.eql(\"Byte Masters\"); pm.expect(lb[1].averageScore).to.eql(8.33); pm.expect(lb[1].rank).to.eql(2); });",
+                  "pm.test(\"#3 is Neural Ninjas (score 7.33, rank 3)\", () => { pm.expect(lb[2].team).to.eql(\"Neural Ninjas\"); pm.expect(lb[2].averageScore).to.eql(7.33); pm.expect(lb[2].rank).to.eql(3); });",
+                  "pm.test(\"#4 is Late Starters (score None, rank None)\", () => { pm.expect(lb[3].team).to.eql(\"Late Starters\"); pm.expect(lb[3].averageScore).to.eql(null); pm.expect(lb[3].rank).to.eql(null); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Добавление участника в команду",
+      "item": [
+        {
+          "name": "Alex добавляет Dana в Solar Squad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{solarTeamId}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teams",
+                "{{solarTeamId}}",
+                "members"
+              ]
+            },
+            "description": "Эндпоинт: POST /api/teams/{id}/members. Лимит команды в этом хакатоне = 3.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{danaId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{alexToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"теперь 3 участника\", () => pm.expect(pm.response.json().members.length).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Alex добавляет Chen — команда уже полная (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{solarTeamId}}/members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teams",
+                "{{solarTeamId}}",
+                "members"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{chenId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{alexToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Team is already full\", () => pm.expect(pm.response.json().message).to.eql(\"Team is already full\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Все команды хакатона 2 (ПОСЛЕ добавления)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackGreen}}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackGreen}}",
+                "teams"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const solar = pm.response.json().find(x => x.name === \"Solar Squad\");",
+                  "pm.test(\"Solar Squad: 3 участника\", () => pm.expect(solar.members.length).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Вступление в хакатон (создание команды)",
+      "item": [
+        {
+          "name": "Chen создаёт команду в хакатоне 3 (FinTech)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackFin}}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackFin}}",
+                "teams"
+              ]
+            },
+            "description": "Эндпоинт: POST /api/hackathons/{id}/teams. Создатель автоматически становится участником.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fin Wizards\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{chenToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Chen в команде\", () => pm.expect(pm.response.json().members.length).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Команды хакатона 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackFin}}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackFin}}",
+                "teams"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"2 команды: Early Birds и Fin Wizards\", () => pm.expect(pm.response.json().length).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Chen пробует создать вторую команду (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackFin}}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackFin}}",
+                "teams"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Another Team\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{chenToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Как меняется рейтинг",
+      "item": [
+        {
+          "name": "Erik (Eco Coders) сдаёт проект",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{ecoTeamId}}/project",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "teams",
+                "{{ecoTeamId}}",
+                "project"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"GreenGrid\",\n  \"description\": \"Smart grid planner for city districts\",\n  \"repositoryUrl\": \"https://github.com/hackmate-demo/greengrid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{erikToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"ecoProjectId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Judge 1 оценивает GreenGrid: 6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{ecoProjectId}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{ecoProjectId}}",
+                "reviews"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 6,\n  \"comment\": \"Idea is good, demo is short\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{judge1Token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Рейтинг хакатона 2 (после 1-й оценки)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackGreen}}/leaderboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackGreen}}",
+                "leaderboard"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const lb = pm.response.json().leaderboard;",
+                  "console.log(lb.map(e => `${e.rank ?? \"-\"}. ${e.team} = ${e.averageScore ?? \"no reviews\"}`).join(\" | \"));",
+                  "pm.test(\"#1 is Solar Squad (score 9, rank 1)\", () => { pm.expect(lb[0].team).to.eql(\"Solar Squad\"); pm.expect(lb[0].averageScore).to.eql(9); pm.expect(lb[0].rank).to.eql(1); });",
+                  "pm.test(\"#2 is Eco Coders (score 6, rank 2)\", () => { pm.expect(lb[1].team).to.eql(\"Eco Coders\"); pm.expect(lb[1].averageScore).to.eql(6); pm.expect(lb[1].rank).to.eql(2); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Judge 2 оценивает SunTrack (Solar Squad): 5",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{sunTrackProjectId}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{sunTrackProjectId}}",
+                "reviews"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 5,\n  \"comment\": \"Dashboard lags on big data\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{judge2Token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Judge 2 оценивает GreenGrid (Eco Coders): 10",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{ecoProjectId}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{ecoProjectId}}",
+                "reviews"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 10,\n  \"comment\": \"Best demo of the day\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{judge2Token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Рейтинг хакатона 2 (ПОСЛЕ) — лидеры поменялись",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackGreen}}/leaderboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hackathons",
+                "{{hackGreen}}",
+                "leaderboard"
+              ]
+            },
+            "description": "Solar Squad: (9+5)/2 = 7.0. Eco Coders: (6+10)/2 = 8.0 -> Eco Coders выходит на 1 место."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const lb = pm.response.json().leaderboard;",
+                  "console.log(lb.map(e => `${e.rank ?? \"-\"}. ${e.team} = ${e.averageScore ?? \"no reviews\"}`).join(\" | \"));",
+                  "pm.test(\"#1 is Eco Coders (score 8, rank 1)\", () => { pm.expect(lb[0].team).to.eql(\"Eco Coders\"); pm.expect(lb[0].averageScore).to.eql(8); pm.expect(lb[0].rank).to.eql(1); });",
+                  "pm.test(\"#2 is Solar Squad (score 7, rank 2)\", () => { pm.expect(lb[1].team).to.eql(\"Solar Squad\"); pm.expect(lb[1].averageScore).to.eql(7); pm.expect(lb[1].rank).to.eql(2); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Оценки проекта GreenGrid",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{ecoProjectId}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{ecoProjectId}}",
+                "reviews"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"2 оценки, среднее 8\", () => { const j = pm.response.json(); pm.expect(j.count).to.eql(2); pm.expect(j.averageScore).to.eql(8); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "hackAI",
+      "value": "1"
+    },
+    {
+      "key": "hackGreen",
+      "value": "2"
+    },
+    {
+      "key": "hackFin",
+      "value": "3"
+    },
+    {
+      "key": "sunTrackProjectId",
+      "value": "4"
+    }
+  ]
+}
